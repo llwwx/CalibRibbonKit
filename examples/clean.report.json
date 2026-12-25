@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "samples": 2,
+    "accuracy": 0.5,
+    "ece": 0.0,
+    "brier": 0.0
+  },
+  "details": {
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1,
+        "confidence": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 1,
+        "count": 1,
+        "confidence": 1.0,
+        "accuracy": 1.0
+      }
+    ],
+    "selective_risk": [
+      {
+        "threshold": 0.0,
+        "retained": 2,
+        "coverage": 1.0,
+        "risk": 0.5
+      },
+      {
+        "threshold": 1.0,
+        "retained": 1,
+        "coverage": 0.5,
+        "risk": 0.0
+      }
+    ]
+  }
+}

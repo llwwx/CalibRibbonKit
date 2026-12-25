@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "samples": 2,
+    "accuracy": 0.0,
+    "ece": 1.0,
+    "brier": 1.0
+  },
+  "details": {
+    "bins": [
+      {
+        "bin": 0,
+        "count": 0,
+        "confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "count": 2,
+        "confidence": 1.0,
+        "accuracy": 0.0
+      }
+    ],
+    "selective_risk": [
+      {
+        "threshold": 0.0,
+        "retained": 2,
+        "coverage": 1.0,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "retained": 2,
+        "coverage": 1.0,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "retained": 2,
+        "coverage": 1.0,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "retained": 2,
+        "coverage": 1.0,
+        "risk": 1.0
+      }
+    ]
+  }
+}

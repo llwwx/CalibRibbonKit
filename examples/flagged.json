@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "confidence": 1,
+      "correct": false
+    },
+    {
+      "confidence": 1,
+      "correct": false
+    }
+  ],
+  "bins": 2,
+  "max_ece": 0.1
+}
