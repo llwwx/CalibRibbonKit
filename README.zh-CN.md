@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="CalibRibbonKit · 置信度校准、Brier 指标和选择性风险" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="CalibRibbonKit · 阈值 0.75 一起保留两个同分样本，共保留四条预测" width="100%">
 
-**置信度校准、Brier 指标和选择性风险**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**在错误率预算内选择保留预测最多的置信度阈值，同分样本一起保留。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/CalibRibbonKit/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+将低置信度样本送交复核后，自动保留的预测数量会减少。要求错误率不超过四分之一时，**最多能保留多少条**？
 
 ## 一分钟上手 · 在错误预算内选择阈值
 
@@ -30,13 +30,17 @@ python calibribbonkit.py examples/risk_budget.json --json
 
 从高到低扫描全部观测分数，同分样本一起保留。降低阈值后加入正确预测，风险仍可能回落。两个限制均在 [0,1] 内且包含边界。选择满足约束且保留样本最多的非空集合。无解时 `operating_point: null` 并要求复核。ECE 仍独立生效。请在校准集选阈值，并在独立留出集评价。
 
+<img src="assets/demo.zh-CN.svg" alt="risk_budget.json 的终端结果及退出码 0" width="100%">
+
 ## 为什么用 CalibRibbonKit
 
 - 错误预测仍有满分置信度。
 - 平均准确率掩盖局部分箱偏差。
 - 筛选改变保留样本的构成。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · ece" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="阈值 0.75 一起保留两个同分样本，共保留四条预测" width="100%">
+
+前两条里有一条错误，风险为 50%。随后纳入的两个同分样本均正确，风险降至 **25%**，覆盖率升至 **80%**。降低阈值后风险也可能回落。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ calibribbonkit examples/clean.json --json
 ```bash
 calibribbonkit examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="CalibRibbonKit 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -142,6 +144,8 @@ calibribbonkit [-h] [--version] [--json] input
 高准确率无法单独说明置信度是否校准。结果只描述所给样本，选定的阈值仍需用独立验证集检查。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

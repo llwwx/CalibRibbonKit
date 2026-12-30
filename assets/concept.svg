@@ -1,37 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>CalibRibbonKit · Wrong predictions receive full confidence.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">Wrong predictions receive full confidence.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">ece</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0.0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">accuracy</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0.5</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">brier</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0.0</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">ece</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1.0</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">accuracy</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0.0</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">brier</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1.0</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">A cutoff of 0.75 retains four predictions including both tied scores</title>
+<desc id="desc">One error among the top two gives 50% risk. Both tied predictions are correct, bringing that risk down to **25% at 80% coverage**. Lower cutoffs need not increase risk.</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#fff6f2"/>
+<text x="40" y="49" font-size="30" fill="#2a1e38" font-weight="700">Both scores move together</text>
+<text style="white-space:pre" x="915" y="50" font-size="18" fill="#763868" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">threshold  0.75</text>
+<path d="M43 74L916 74" fill="none" stroke="#763868" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.2"/>
+<rect x="43" y="100" width="684" height="161" rx="16" fill="#f8c1d5" opacity="0.28"/>
+<rect x="392" y="110" width="326" height="138" rx="12" fill="#f8c1d5" opacity="0.84"/>
+<circle cx="125" cy="152" r="24" fill="#763868"/>
+<path d="M115 152l7 7l13 -14" fill="none" stroke="#fff5ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="125" y="221" font-size="24" fill="#2a1e38" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0.95</text>
+<circle cx="300" cy="152" r="24" fill="#90482a"/>
+<path d="M292 144l16 16m0 -16l-16 16" fill="none" stroke="#fff5ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="221" font-size="24" fill="#2a1e38" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0.85</text>
+<circle cx="475" cy="152" r="24" fill="#763868"/>
+<path d="M465 152l7 7l13 -14" fill="none" stroke="#fff5ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="475" y="221" font-size="24" fill="#2a1e38" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0.75</text>
+<circle cx="650" cy="152" r="24" fill="#763868"/>
+<path d="M640 152l7 7l13 -14" fill="none" stroke="#fff5ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650" y="221" font-size="24" fill="#2a1e38" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0.75</text>
+<circle cx="825" cy="152" r="24" fill="#90482a"/>
+<path d="M817 144l16 16m0 -16l-16 16" fill="none" stroke="#fff5ef" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="825" y="221" font-size="24" fill="#2a1e38" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0.50</text>
+<path d="M736 91L736 273" fill="none" stroke="#763868" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" stroke-dasharray="3 5"/>
+<text x="45" y="306" font-size="18" fill="#763868" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">4 KEPT</text>
+<text x="384" y="306" font-size="20" fill="#2a1e38" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 / 4 = 25%</text>
+<text x="922" y="306" font-size="18" fill="#90482a" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 DEFERRED</text>
 </svg>

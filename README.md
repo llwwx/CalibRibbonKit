@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CalibRibbonKit · Turn confidence scores into a reliability and retention audit." width="100%">
+<img src="assets/banner.svg" alt="CalibRibbonKit · A cutoff of 0.75 retains four predictions including both tied scores" width="100%">
 
-**Turn confidence scores into a reliability and retention audit.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Choose a confidence cutoff that retains the most predictions within an error budget, keeping ties together.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/CalibRibbonKit/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+Sending uncertain cases for review leaves a smaller prediction set. **How many can you keep** at an error rate of at most one in four?
 
 ## One minute · Choose a cutoff under an error budget
 
@@ -30,13 +30,17 @@ python calibribbonkit.py examples/risk_budget.json --json
 
 A descending sweep considers every observed score and keeps equal scores together. Risk can fall after a lower cutoff adds correct predictions. Bounds are inclusive in [0,1]. The most inclusive feasible nonempty set wins. No solution produces `operating_point: null` and review. ECE still applies independently. Select the threshold on calibration data and evaluate it on a separate holdout.
 
+<img src="assets/demo.svg" alt="risk_budget.json · CalibRibbonKit terminal output and exit 0" width="100%">
+
 ## Why CalibRibbonKit?
 
 - Wrong predictions receive full confidence.
 - Mean accuracy hides a weak bin.
 - Filtering changes the retained sample.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · ece" width="100%">
+<img src="assets/concept.svg" alt="A cutoff of 0.75 retains four predictions including both tied scores" width="100%">
+
+One error among the top two gives 50% risk. Both tied predictions are correct, bringing that risk down to **25% at 80% coverage**. Lower cutoffs need not increase risk.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 calibribbonkit examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="CalibRibbonKit terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -142,6 +144,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 High accuracy alone says little about calibration. The results describe the supplied sample. Check any chosen threshold on an independent validation set.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
