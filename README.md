@@ -58,7 +58,7 @@ calibribbonkit examples/flagged.json
 
 ## How it works
 
-High accuracy does not imply calibrated confidence. Compute equal-width expected calibration error, binary correctness Brier score, and risk at declared retention thresholds.
+Compute expected calibration error (ECE) by weighting the absolute gap between accuracy and mean confidence in each equal-width bin by its sample share. The Brier score is the mean squared error against binary correctness. Risk is the error rate among samples at or above the threshold, or `null` when none remain.
 
 ## Integration
 
@@ -101,7 +101,7 @@ calibribbonkit examples/clean.json --json > report.json
 
 ## Input and output
 
-records: confidence in [0,1], correct (boolean); bins 1–100; optional max_ece, thresholds list in [0,1].
+Each item in the nonempty `records` list has `confidence` in [0, 1] and boolean `correct`. Use 1–100 integer `bins` (default 10). Optional `max_ece` (default 1) and all values in the `thresholds` list must lie in [0, 1].
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -139,7 +139,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Calibration is descriptive on the supplied sample. It is not a substitute for an independent validation set.
+High accuracy alone says little about calibration. The results describe the supplied sample. Check any chosen threshold on an independent validation set.
 
 ## Development
 

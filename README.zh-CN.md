@@ -58,7 +58,7 @@ calibribbonkit examples/flagged.json
 
 ## 工作原理
 
-records 包含 [0,1] 的 confidence 与布尔值 correct。用 1 到 100 个等宽 bins 汇总 ECE，并计算 Brier 分数。可给 max_ece 和 thresholds。
+用等宽分箱中准确率与平均置信度之差的绝对值，按各箱样本占比加权得到期望校准误差（ECE）。Brier 分数是置信度相对二元正确性标签的均方误差。风险为置信度达到阈值的保留样本中出错的比例，无样本保留时为 `null`。
 
 ## 集成示例
 
@@ -101,7 +101,7 @@ calibribbonkit examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+非空列表 `records` 中每项提供取值在 [0, 1] 的 `confidence` 和布尔值 `correct`。整数 `bins` 可取 1 至 100，默认 10。可选的 `max_ece` 默认为 1，它和 `thresholds` 列表中的各个阈值都必须在 [0, 1] 内。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -139,7 +139,7 @@ calibribbonkit [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-结果描述所给样本，仍需独立验证集。
+高准确率无法单独说明置信度是否校准。结果只描述所给样本，选定的阈值仍需用独立验证集检查。
 
 ## 开发验证
 
