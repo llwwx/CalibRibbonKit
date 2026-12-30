@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Turn confidence scores into a reliability and retention audit."""
 
 from __future__ import annotations
 
@@ -51,6 +51,49 @@ PROJECT = "CalibRibbonKit"
 TAGLINE = "Turn confidence scores into a reliability and retention audit."
 
 
+def _retention(points, data):
+    """Sweep from highest confidence and include all ties at each cutoff."""
+    requested = data.get("thresholds", [0, 0.5, 0.8, 0.9])
+    if not isinstance(requested, list):
+        raise ValueError("thresholds must be a list")
+    thresholds = {num(v) for v in requested}
+    if any(not 0 <= t <= 1 for t in thresholds):
+        raise ValueError("threshold out of range")
+    goal = "retention_target" in data
+    if goal:
+        target = data["retention_target"]
+        if not isinstance(target, dict) or target.keys() != {"max_risk", "min_coverage"}:
+            raise ValueError("retention_target needs max_risk and min_coverage")
+        ceiling, floor = num(target["max_risk"]), num(target["min_coverage"])
+        if not 0 <= ceiling <= 1 or not 0 <= floor <= 1:
+            raise ValueError("invalid retention target")
+    ordered = sorted(points, reverse=True)
+    candidates = {p for p, _ in points} if goal else set()
+    n = len(points)
+    kept = correct = 0
+    curve = []
+    best = None
+    for t in sorted(thresholds | candidates, reverse=True):
+        while kept < n and ordered[kept][0] >= t:
+            correct += ordered[kept][1]
+            kept += 1
+        coverage = kept / n
+        if t in thresholds:
+            curve.append(
+                {
+                    "threshold": t,
+                    "retained": kept,
+                    "coverage": coverage,
+                    "risk": 1 - correct / kept if kept else None,
+                }
+            )
+        if t in candidates:
+            risk = (kept - correct) / kept
+            if risk <= ceiling and coverage >= floor:
+                best = {"threshold": t, "retained": kept, "coverage": coverage, "risk": risk}
+    return list(reversed(curve)), best
+
+
 def analyze(data, base_dir):
     rr = rows(data, "records")
     n = len(rr)
@@ -79,20 +122,8 @@ def analyze(data, base_dir):
         acc = sum(y for _, y in g) / len(g)
         ece += len(g) / n * abs(acc - c)
         stats.append({"bin": i, "count": len(g), "confidence": c, "accuracy": acc})
-    curve = []
-    for t in sorted(set(num(v) for v in data.get("thresholds", [0, 0.5, 0.8, 0.9]))):
-        if not 0 <= t <= 1:
-            raise ValueError("threshold out of range")
-        ys = [y for p, y in points if p >= t]
-        curve.append(
-            {
-                "threshold": t,
-                "retained": len(ys),
-                "coverage": len(ys) / n,
-                "risk": 1 - sum(ys) / len(ys) if ys else None,
-            }
-        )
-    return report(
+    curve, best = _retention(points, data)
+    result = report(
         ece <= max_ece + 1e-12,
         {
             "samples": n,
@@ -102,6 +133,12 @@ def analyze(data, base_dir):
         },
         {"bins": stats, "selective_risk": curve},
     )
+
+    if "retention_target" in data:
+        result["details"]["operating_point"] = best
+        result["summary"]["target_met"] = best is not None
+        result["ok"] = result["ok"] and best is not None
+    return result
 
 
 def main(argv=None):
@@ -120,7 +157,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

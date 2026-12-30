@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 在错误预算内选择阈值
+
+5 个带标签的预测，要求错误率不超过 25%，覆盖率至少 70%。`"retention_target":{"max_risk":0.25,"min_coverage":0.7}` 会选出 0.75，即使展示阈值仅有 0.5 和 0.9。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python calibribbonkit.py examples/risk_budget.json --json
+```
+
+[完整输入](examples/risk_budget.json) · [完整报告](examples/risk_budget.report.json) · 退出码 `0` · `details.operating_point`
+
+```json
+{"threshold": 0.75, "retained": 4, "coverage": 0.8, "risk": 0.25}
+```
+
+从高到低扫描全部观测分数，同分样本一起保留。降低阈值后加入正确预测，风险仍可能回落。两个限制均在 [0,1] 内且包含边界。选择满足约束且保留样本最多的非空集合。无解时 `operating_point: null` 并要求复核。ECE 仍独立生效。请在校准集选阈值，并在独立留出集评价。
+
 ## 为什么用 CalibRibbonKit
 
 - 错误预测仍有满分置信度。

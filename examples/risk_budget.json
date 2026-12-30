@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "confidence": 0.95,
+      "correct": true
+    },
+    {
+      "confidence": 0.85,
+      "correct": false
+    },
+    {
+      "confidence": 0.75,
+      "correct": true
+    },
+    {
+      "confidence": 0.75,
+      "correct": true
+    },
+    {
+      "confidence": 0.5,
+      "correct": false
+    }
+  ],
+  "retention_target": {
+    "max_risk": 0.25,
+    "min_coverage": 0.7
+  },
+  "thresholds": [
+    0.5,
+    0.9
+  ]
+}

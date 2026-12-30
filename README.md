@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · Choose a cutoff under an error budget
+
+Accept at most 25% errors while retaining at least 70% of five labeled predictions. `"retention_target":{"max_risk":0.25,"min_coverage":0.7}` selects 0.75 even though the display thresholds are 0.5 and 0.9.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python calibribbonkit.py examples/risk_budget.json --json
+```
+
+[Input](examples/risk_budget.json) · [Full report](examples/risk_budget.report.json) · Exit `0` · `details.operating_point`
+
+```json
+{"threshold": 0.75, "retained": 4, "coverage": 0.8, "risk": 0.25}
+```
+
+A descending sweep considers every observed score and keeps equal scores together. Risk can fall after a lower cutoff adds correct predictions. Bounds are inclusive in [0,1]. The most inclusive feasible nonempty set wins. No solution produces `operating_point: null` and review. ECE still applies independently. Select the threshold on calibration data and evaluate it on a separate holdout.
+
 ## Why CalibRibbonKit?
 
 - Wrong predictions receive full confidence.
