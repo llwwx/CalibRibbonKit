@@ -58,7 +58,7 @@ calibribbonkit examples/flagged.json
 
 ## How it works
 
-Compute expected calibration error (ECE) by weighting the absolute gap between accuracy and mean confidence in each equal-width bin by its sample share. The Brier score is the mean squared error against binary correctness. Risk is the error rate among samples at or above the threshold, or `null` when none remain.
+Compute expected calibration error (ECE) by weighting the absolute gap between accuracy and mean confidence in each equal-width bin by its sample share. The Brier score is the mean squared error against binary correctness. Risk is the error rate among samples at or above the threshold, or `null` when none remain. The curve and selected operating point both divide the error count by the retained count. Three errors in ten yield `0.3` and meet a `0.3` risk ceiling.
 
 ## Integration
 

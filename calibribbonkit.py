@@ -78,19 +78,12 @@ def _retention(points, data):
             correct += ordered[kept][1]
             kept += 1
         coverage = kept / n
+        risk = (kept - correct) / kept if kept else None
+        point = {"threshold": t, "retained": kept, "coverage": coverage, "risk": risk}
         if t in thresholds:
-            curve.append(
-                {
-                    "threshold": t,
-                    "retained": kept,
-                    "coverage": coverage,
-                    "risk": 1 - correct / kept if kept else None,
-                }
-            )
-        if t in candidates:
-            risk = (kept - correct) / kept
-            if risk <= ceiling and coverage >= floor:
-                best = {"threshold": t, "retained": kept, "coverage": coverage, "risk": risk}
+            curve.append(point)
+        if t in candidates and risk is not None and risk <= ceiling and coverage >= floor:
+            best = point.copy()
     return list(reversed(curve)), best
 
 

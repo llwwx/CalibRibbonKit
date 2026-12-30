@@ -1,6 +1,7 @@
 """Regressions for risk budget."""
 
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -63,3 +64,33 @@ class RiskBudgetTests(unittest.TestCase):
             data["records"].append(data["records"].pop(0))
             self.assertEqual(analyze(data, ROOT), first)
         self.assertEqual(first["summary"]["brier"], 0.21999999999999997)
+
+    def test_inclusive_three_in_ten_risk_matches_the_displayed_curve(self):
+        points = [{"confidence": 0.7, "correct": i < 7} for i in range(10)]
+        data = {
+            "records": points,
+            "thresholds": [0.7, 0.8],
+            "retention_target": {"max_risk": 0.3, "min_coverage": 1},
+        }
+        result = analyze(data, ROOT)
+        shown, empty = result["details"]["selective_risk"]
+        self.assertEqual(shown, result["details"]["operating_point"])
+        self.assertEqual(shown["risk"], 0.3)
+        self.assertIsNone(empty["risk"])
+        self.assertTrue(result["ok"])
+        data["retention_target"]["max_risk"] = math.nextafter(0.3, 0)
+        self.assertFalse(analyze(data, ROOT)["summary"]["target_met"])
+        del data["retention_target"]
+        self.assertEqual(analyze(data, ROOT)["details"]["selective_risk"][0], shown)
+
+    def test_coverage_threshold_preserves_all_ties(self):
+        data = {
+            "records": [{"confidence": 0.8 if i < 3 else 0.1, "correct": i < 3} for i in range(10)],
+            "thresholds": [0.8],
+            "retention_target": {"max_risk": 0, "min_coverage": 0.3},
+        }
+        result = analyze(data, ROOT)
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["details"]["operating_point"]["coverage"], 0.3)
+        data["retention_target"]["min_coverage"] = math.nextafter(0.3, 1)
+        self.assertFalse(analyze(data, ROOT)["summary"]["target_met"])
