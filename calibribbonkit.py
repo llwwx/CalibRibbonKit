@@ -118,7 +118,7 @@ def analyze(data, base_dir):
         if not g:
             stats.append({"bin": i, "count": 0, "confidence": None, "accuracy": None})
             continue
-        c = sum(p for p, _ in g) / len(g)
+        c = math.fsum(p for p, _ in g) / len(g)
         acc = sum(y for _, y in g) / len(g)
         ece += len(g) / n * abs(acc - c)
         stats.append({"bin": i, "count": len(g), "confidence": c, "accuracy": acc})
@@ -129,7 +129,7 @@ def analyze(data, base_dir):
             "samples": n,
             "accuracy": sum(y for _, y in points) / n,
             "ece": ece,
-            "brier": sum((p - y) ** 2 for p, y in points) / n,
+            "brier": math.fsum((p - y) ** 2 for p, y in points) / n,
         },
         {"bins": stats, "selective_risk": curve},
     )

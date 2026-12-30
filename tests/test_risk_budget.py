@@ -55,3 +55,11 @@ class RiskBudgetTests(unittest.TestCase):
                 analyze(dict(example(), retention_target=goal), ROOT)
         with self.assertRaises(ValueError):
             analyze(dict(example(), thresholds=""), ROOT)
+
+    def test_brier_and_bin_means_are_stable_across_record_order(self):
+        data = dict(example(), bins=1)
+        first = analyze(data, ROOT)
+        for _ in range(len(data["records"])):
+            data["records"].append(data["records"].pop(0))
+            self.assertEqual(analyze(data, ROOT), first)
+        self.assertEqual(first["summary"]["brier"], 0.21999999999999997)
